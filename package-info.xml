@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<!DOCTYPE package-info SYSTEM "http://www.simplemachines.org/xml/package-info">
+
+<package-info xmlns="http://www.simplemachines.org/xml/package-info" xmlns:smf="http://www.simplemachines.org/">
+	<id>danielcshn:Change_Account_Status_From_Profile</id>
+	<version>2.1</version>
+	<name>Change Account Status From Profile</name>
+	<type>modification</type>
+
+	<install for="2.1 - 2.1.99">
+		<readme parsebbc="true">readme.txt</readme>
+		<modification>install_21.xml</modification>
+	</install>
+	<uninstall for="2.1 - 2.1.99">
+		<modification type="file" reverse="true">install_21.xml</modification>
+	</uninstall>
+</package-info>

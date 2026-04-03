@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<!DOCTYPE modification SYSTEM "http://www.simplemachines.org/xml/modification">
+<modification xmlns="http://www.simplemachines.org/xml/modification" xmlns:smf="http://www.simplemachines.org/">
+	<name>Change Account Status From Profile</name>
+	<id>danielcshn:Change_Account_Status_From_Profile</id>
+	<version>2.1</version>
+	<file name="$sourcedir/Profile-Modify.php">
+		<operation>
+			<search position="replace"><![CDATA[			'secret_question', 'secret_answer',]]></search>
+			<add><![CDATA[			'secret_question', 'secret_answer', 'is_activated',]]></add>
+		</operation>
+		<operation>
+			<search position="replace"><![CDATA[		'real_name' => array(]]></search>
+			<add><![CDATA[		'is_activated' => array(
+			'type' => 'select',
+			'cast_type' => 'int',
+			'options' => array(0 => 'Pending', 1 => 'Activated'),
+			'label' => 'Account Status',
+			'permission' => 'moderate_forum',
+			'input_validate' => function(&$value)
+			{
+				global $profile_vars, $sourcedir, $cur_profile;
+				if ($value != $cur_profile['is_activated'])
+				{
+					require_once($sourcedir . '/Subs-Members.php');
+					if ($value == 0)
+						$profile_vars['validation_code'] = generateValidationCode();
+					else
+						$profile_vars['validation_code'] = '';
+				}
+				return true;
+			},
+		),
+		'real_name' => array(]]></add>
+		</operation>
+	</file>
+</modification>
